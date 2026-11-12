@@ -69,6 +69,7 @@ const searchInput = document.getElementById("searchInput");
 const ratingFilter = document.getElementById("ratingFilter");
 const deptFilter = document.getElementById("deptFilter");
 const evalTableBody = document.getElementById("evalTableBody");
+const evalMobileCards = document.getElementById("evalMobileCards");
 const tableEmptyState = document.getElementById("tableEmptyState");
 const exportCsvBtn = document.getElementById("exportCsvBtn");
 const resetDemoBtn = document.getElementById("resetDemoBtn");
@@ -83,8 +84,25 @@ document.addEventListener("DOMContentLoaded", () => {
   lucide.createIcons();
 });
 
-// Load dữ liệu từ LocalStorage
-function loadData() {
+// Load dữ liệu từ MySQL qua PHP API (fallback LocalStorage)
+async function loadData() {
+  try {
+    const res = await fetch("api/get.php");
+    if (res.ok) {
+      const json = await res.json();
+      if (json.success && Array.isArray(json.data)) {
+        evaluations = json.data;
+        saveData();
+        renderKPIs();
+        renderCharts();
+        renderTable();
+        return;
+      }
+    }
+  } catch (err) {
+    // PHP server chưa bật, đọc tạm từ LocalStorage
+  }
+
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
@@ -274,11 +292,14 @@ function renderTable() {
 
   if (filtered.length === 0) {
     evalTableBody.innerHTML = "";
+    if (evalMobileCards) evalMobileCards.innerHTML = "";
     tableEmptyState.classList.remove("hidden");
     return;
   }
 
   tableEmptyState.classList.add("hidden");
+
+  // Render Table Desktop
   evalTableBody.innerHTML = filtered.map((item, index) => {
     let badgeHTML = "";
     if (item.rating === "rat-hai-long") {
@@ -300,14 +321,14 @@ function renderTable() {
       : `<span class="text-slate-400 italic">Đánh giá chung</span>`;
 
     const commentHTML = item.comment
-      ? `<span class="text-slate-800 font-medium leading-relaxed">"${item.comment}"</span>`
+      ? `<span class="text-slate-800 font-medium leading-relaxed break-words">"${item.comment}"</span>`
       : `<span class="text-slate-400 italic">Không có nhận xét thêm</span>`;
 
     return `
       <tr class="hover:bg-slate-50/80 transition-colors">
         <td class="py-3 px-4 text-center font-mono text-slate-400 font-semibold">${index + 1}</td>
         <td class="py-3 px-4 text-slate-500 font-medium whitespace-nowrap">${item.time}</td>
-        <td class="py-3 px-4">${badgeHTML}</td>
+        <td class="py-3 px-4 whitespace-nowrap">${badgeHTML}</td>
         <td class="py-3 px-4">${deptsHTML}</td>
         <td class="py-3 px-4">${commentHTML}</td>
         <td class="py-3 px-4 text-center">
@@ -319,12 +340,71 @@ function renderTable() {
     `;
   }).join("");
 
+  // Render Mobile Cards (Dạng thẻ cho điện thoại & màn hình nhỏ)
+  if (evalMobileCards) {
+    evalMobileCards.innerHTML = filtered.map((item, index) => {
+      let badgeHTML = "";
+      if (item.rating === "rat-hai-long") {
+        badgeHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Rất hài lòng
+        </span>`;
+      } else if (item.rating === "hai-long") {
+        badgeHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Hài lòng
+        </span>`;
+      } else {
+        badgeHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Chưa hài lòng
+        </span>`;
+      }
+
+      const deptsHTML = (item.departments && item.departments.length > 0)
+        ? item.departments.map(d => `<span class="inline-block bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-semibold text-[11px]">${d}</span>`).join("")
+        : `<span class="text-slate-400 italic text-[11px]">Đánh giá chung</span>`;
+
+      const commentHTML = item.comment
+        ? `<p class="text-slate-800 text-xs font-medium leading-relaxed break-words">"${item.comment}"</p>`
+        : `<p class="text-slate-400 italic text-xs">Không có nhận xét thêm</p>`;
+
+      return `
+        <div class="p-3.5 space-y-2 hover:bg-slate-50/60 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">#${index + 1}</span>
+              ${badgeHTML}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-slate-400 font-medium">${item.time}</span>
+              <button onclick="deleteRecord('${item.id}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 active:scale-95 transition-all" title="Xóa đánh giá này">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          ${item.departments && item.departments.length > 0 ? `
+            <div class="flex flex-wrap gap-1 pt-0.5">
+              ${deptsHTML}
+            </div>
+          ` : ''}
+
+          <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-2.5">
+            ${commentHTML}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
   lucide.createIcons();
 }
 
 // Xóa một bản ghi
-window.deleteRecord = function(id) {
+window.deleteRecord = async function(id) {
   if (confirm("Bạn có chắc chắn muốn xóa đánh giá này không?")) {
+    try {
+      await fetch("api/delete.php?id=" + encodeURIComponent(id), { method: "POST" });
+    } catch (e) {}
+
     evaluations = evaluations.filter(e => e.id !== id);
     saveData();
     renderKPIs();
@@ -340,11 +420,15 @@ function setupEvents() {
   deptFilter.addEventListener("change", renderTable);
 
   // Xuất CSV / Excel
-  exportCsvBtn.addEventListener("click", exportToCSV);
+  exportCsvBtn.addEventListener("click", exportToExcel);
 
   // Nạp lại dữ liệu mẫu
-  resetDemoBtn.addEventListener("click", () => {
+  resetDemoBtn.addEventListener("click", async () => {
     if (confirm("Khôi phục danh sách đánh giá mẫu của trường?")) {
+      try {
+        await fetch("api/seed.php", { method: "POST" });
+      } catch (e) {}
+
       evaluations = [...SEED_DATA];
       saveData();
       renderKPIs();
@@ -355,41 +439,149 @@ function setupEvents() {
   });
 }
 
-// Xuất file CSV (Tương thích Excel tiếng Việt UTF-8 BOM)
-function exportToCSV() {
+// ================= XUẤT FILE EXCEL (.xlsx) =================
+const RATING_LABELS = {
+  "rat-hai-long": "Rất hài lòng",
+  "hai-long": "Hài lòng",
+  "chua-hai-long": "Chưa hài lòng"
+};
+
+const RATING_FILLS = {
+  "rat-hai-long": "FFDCFCE7", // xanh lá nhạt
+  "hai-long": "FFFEF9C3",     // vàng nhạt
+  "chua-hai-long": "FFFEE2E2" // đỏ nhạt
+};
+
+const ORANGE = "FFEA580C";
+const THIN_BORDER = {
+  top: { style: "thin", color: { argb: "FFD4D4D8" } },
+  left: { style: "thin", color: { argb: "FFD4D4D8" } },
+  bottom: { style: "thin", color: { argb: "FFD4D4D8" } },
+  right: { style: "thin", color: { argb: "FFD4D4D8" } }
+};
+
+function styleHeaderRow(row) {
+  row.eachCell(cell => {
+    cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
+    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: ORANGE } };
+    cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+    cell.border = THIN_BORDER;
+  });
+  row.height = 24;
+}
+
+async function exportToExcel() {
   if (evaluations.length === 0) {
     alert("Chưa có dữ liệu để xuất file.");
     return;
   }
+  if (typeof ExcelJS === "undefined") {
+    alert("Không tải được thư viện Excel. Vui lòng kiểm tra kết nối mạng rồi thử lại.");
+    return;
+  }
 
-  let csv = "\uFEFF"; // UTF-8 BOM để Excel hiển thị đúng tiếng Việt
-  csv += "STT,Mã Đánh Giá,Thời Gian,Mức Độ,Bộ Phận Liên Quan,Ý Kiến Đóng Góp\n";
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "Cao Đẳng Viễn Đông";
+  wb.created = new Date();
 
-  evaluations.forEach((item, index) => {
-    let ratingLabel = "Chưa hài lòng";
-    if (item.rating === "rat-hai-long") ratingLabel = "Rất hài lòng";
-    else if (item.rating === "hai-long") ratingLabel = "Hài lòng";
+  const total = evaluations.length;
+  const count = (r) => evaluations.filter(e => e.rating === r).length;
+  const exportedAt = new Date().toLocaleString("vi-VN");
 
-    const depts = (item.departments || []).join("; ");
-    const escape = (str) => `"${(str || "").replace(/"/g, '""')}"`;
+  // ---------- Sheet 1: Tổng hợp ----------
+  const ws1 = wb.addWorksheet("Tổng hợp", { views: [{ showGridLines: false }] });
+  ws1.columns = [{ width: 32 }, { width: 16 }, { width: 14 }, { width: 14 }, { width: 16 }];
 
-    const row = [
-      index + 1,
-      escape(item.id),
-      escape(item.time),
-      escape(ratingLabel),
-      escape(depts),
-      escape(item.comment)
-    ].join(",");
+  ws1.mergeCells("A1:E1");
+  ws1.getCell("A1").value = "TRƯỜNG CAO ĐẲNG VIỄN ĐÔNG";
+  ws1.getCell("A1").font = { bold: true, size: 14, color: { argb: ORANGE } };
+  ws1.mergeCells("A2:E2");
+  ws1.getCell("A2").value = "BÁO CÁO TỔNG HỢP ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ";
+  ws1.getCell("A2").font = { bold: true, size: 13 };
+  ws1.mergeCells("A3:E3");
+  ws1.getCell("A3").value = `Ngày xuất: ${exportedAt}  •  Tổng số lượt đánh giá: ${total}`;
+  ws1.getCell("A3").font = { italic: true, color: { argb: "FF71717A" } };
 
-    csv += row + "\n";
+  // Bảng mức độ hài lòng
+  ws1.addRow([]);
+  styleHeaderRow(ws1.addRow(["Mức độ hài lòng", "Số lượt", "Tỷ lệ"]));
+  ["rat-hai-long", "hai-long", "chua-hai-long"].forEach(r => {
+    const c = count(r);
+    const row = ws1.addRow([RATING_LABELS[r], c, total ? c / total : 0]);
+    row.getCell(3).numFmt = "0.0%";
+    row.eachCell(cell => {
+      cell.border = THIN_BORDER;
+      cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: RATING_FILLS[r] } };
+    });
+  });
+  const totalRow = ws1.addRow(["Tổng cộng", total, 1]);
+  totalRow.getCell(3).numFmt = "0.0%";
+  totalRow.eachCell(cell => { cell.font = { bold: true }; cell.border = THIN_BORDER; });
+
+  // Bảng theo bộ phận
+  const DEPTS = [
+    { key: "Đào Tạo", label: "Phòng Đào Tạo (PĐT)" },
+    { key: "Tuyển Sinh", label: "Phòng Tuyển Sinh" },
+    { key: "Giảng Viên", label: "Giảng Viên & Giảng Dạy" },
+    { key: "Cơ Sở Vật Chất", label: "Cơ Sở Vật Chất (CSVC)" },
+    { key: "Công Tác Sinh Viên", label: "Công Tác Sinh Viên (CTSV)" },
+    { key: "Khác", label: "Dịch Vụ Khác" }
+  ];
+
+  ws1.addRow([]);
+  styleHeaderRow(ws1.addRow(["Bộ phận", "Rất hài lòng", "Hài lòng", "Chưa hài lòng", "Tổng lượt"]));
+  DEPTS.forEach(d => {
+    const related = evaluations.filter(e => (e.departments || []).some(x => x.includes(d.key)));
+    const g = related.filter(e => e.rating === "rat-hai-long").length;
+    const h = related.filter(e => e.rating === "hai-long").length;
+    const b = related.filter(e => e.rating === "chua-hai-long").length;
+    const row = ws1.addRow([d.label, g, h, b, related.length]);
+    row.eachCell((cell, col) => {
+      cell.border = THIN_BORDER;
+      if (col > 1) cell.alignment = { horizontal: "center" };
+    });
+    if (b > 0) row.getCell(4).font = { bold: true, color: { argb: "FFDC2626" } };
   });
 
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  // ---------- Sheet 2: Chi tiết ----------
+  const ws2 = wb.addWorksheet("Chi tiết đánh giá", {
+    views: [{ state: "frozen", ySplit: 1 }]
+  });
+  ws2.columns = [
+    { header: "STT", key: "stt", width: 6 },
+    { header: "Thời gian", key: "time", width: 20 },
+    { header: "Mức độ", key: "rating", width: 16 },
+    { header: "Bộ phận liên quan", key: "depts", width: 38 },
+    { header: "Ý kiến đóng góp / Phản ánh", key: "comment", width: 70 }
+  ];
+  styleHeaderRow(ws2.getRow(1));
+
+  evaluations.forEach((item, i) => {
+    const row = ws2.addRow({
+      stt: i + 1,
+      time: item.time,
+      rating: RATING_LABELS[item.rating] || item.rating,
+      depts: (item.departments || []).join(", "),
+      comment: item.comment || ""
+    });
+    row.eachCell((cell, col) => {
+      cell.border = THIN_BORDER;
+      cell.alignment = { vertical: "top", wrapText: true, horizontal: col === 1 ? "center" : "left" };
+    });
+    row.getCell(3).fill = { type: "pattern", pattern: "solid", fgColor: { argb: RATING_FILLS[item.rating] || "FFFFFFFF" } };
+    row.getCell(3).font = { bold: true };
+  });
+  ws2.autoFilter = { from: "A1", to: "E1" };
+
+  // ---------- Tải xuống ----------
+  const buffer = await wb.xlsx.writeBuffer();
+  const blob = new Blob([buffer], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Bao_Cao_Danh_Gia_Dich_Vu_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `Bao_Cao_Danh_Gia_CDVD_${new Date().toISOString().slice(0, 10)}.xlsx`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

@@ -224,25 +224,32 @@ function setupEventListeners() {
   // Đánh giá lượt mới ngay lập tức
   newRatingNowBtn.addEventListener("click", resetToStartScreen);
 
-  // Modal Báo cáo
-  openReportBtn.addEventListener("click", () => {
-    window.location.href = "admin.html";
-  });
-  closeReportBtn.addEventListener("click", closeReportModal);
-  reportModal.addEventListener("click", (e) => {
-    if (e.target === reportModal) closeReportModal();
-  });
-
-  clearDataBtn.addEventListener("click", () => {
-    if (confirm("Xóa toàn bộ dữ liệu lịch sử đánh giá test?")) {
-      feedbackHistory = [];
-      saveStoredHistory();
-      renderReportStats();
-    }
-  });
+  // Modal Báo cáo (nếu có trên trang)
+  if (openReportBtn) {
+    openReportBtn.addEventListener("click", () => {
+      window.location.href = "admin.html";
+    });
+  }
+  if (closeReportBtn) {
+    closeReportBtn.addEventListener("click", closeReportModal);
+  }
+  if (reportModal) {
+    reportModal.addEventListener("click", (e) => {
+      if (e.target === reportModal) closeReportModal();
+    });
+  }
+  if (clearDataBtn) {
+    clearDataBtn.addEventListener("click", () => {
+      if (confirm("Xóa toàn bộ dữ liệu lịch sử đánh giá test?")) {
+        feedbackHistory = [];
+        saveStoredHistory();
+        renderReportStats();
+      }
+    });
+  }
 }
 
-// Lưu đánh giá vào Storage
+// Lưu đánh giá vào MySQL qua PHP API (kèm fallback LocalStorage)
 function saveEvaluationRecord({ departments, comment }) {
   const now = new Date();
   const timeStr = now.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }) +
@@ -256,8 +263,25 @@ function saveEvaluationRecord({ departments, comment }) {
     time: timeStr
   };
 
+  // 1. Luôn lưu vào LocalStorage dự phòng
   feedbackHistory.unshift(record);
   saveStoredHistory();
+
+  // 2. Gửi API đến PHP backend để lưu vào MySQL Database
+  fetch("api/submit.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(record)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (!data.success) {
+      console.warn("Lưu MySQL chưa thành công:", data.message);
+    }
+  })
+  .catch(() => {
+    // Khi đang test file tĩnh không qua PHP server, giữ chạy êm bằng LocalStorage
+  });
 }
 
 // Chuyển tới màn hình Cảm ơn và đếm ngược tự động quay lại
@@ -354,15 +378,18 @@ function saveStoredHistory() {
 
 // Modal Thống kê
 function openReportModal() {
+  if (!reportModal) return;
   renderReportStats();
   reportModal.classList.add("open");
 }
 
 function closeReportModal() {
+  if (!reportModal) return;
   reportModal.classList.remove("open");
 }
 
 function renderReportStats() {
+  if (!statGreatCount || !recentFeedbacksList) return;
   const total = feedbackHistory.length;
   const great = feedbackHistory.filter(f => f.rating === "rat-hai-long").length;
   const good = feedbackHistory.filter(f => f.rating === "hai-long").length;

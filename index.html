@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Đánh Giá Chất Lượng Phục Vụ Sinh Viên</title>
+  
+  <!-- Font chữ tiếng Việt hiện đại: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#ea580c', // Màu cam chủ đạo của trường
+              600: '#c2410c',
+              700: '#9a3412',
+              800: '#7c2d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans select-none antialiased overflow-x-hidden">
+
+  <!-- Top Header (Gọn gàng, đã bỏ dropdown quầy thừa theo đúng yêu cầu) -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo trường & Tên hệ thống -->
+      <div class="flex items-center gap-3.5 cursor-pointer" onclick="resetToStartScreen()">
+        <div class="w-11 h-11 rounded-2xl bg-brand-500 text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight leading-tight">CỔNG ĐÁNH GIÁ CHẤT LƯỢNG</h1>
+          <p class="text-xs text-slate-500 font-medium">Hệ thống khảo sát ý kiến tại quầy</p>
+        </div>
+      </div>
+
+      <!-- Nút xem Báo cáo thống kê (Dành cho Quản lý / BGH) -->
+      <button id="openReportBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors text-xs font-semibold" title="Xem báo cáo kết quả">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 text-brand-600"></i>
+        <span class="hidden sm:inline">Xem báo cáo</span>
+      </button>
+
+    </div>
+    <!-- Orange accent thin border -->
+    <div class="h-1 bg-brand-500 w-full"></div>
+  </header>
+
+  <!-- Main Kiosk Body -->
+  <main class="flex-1 flex flex-col justify-center max-w-5xl mx-auto w-full px-4 sm:px-8 py-8 sm:py-12">
+
+    <!-- ================= BƯỚC 1: MÀN HÌNH CHỌN MỨC ĐỘ HÀI LÒNG ================= -->
+    <div id="stepRating" class="flex flex-col items-center justify-center text-center space-y-8 sm:space-y-12 transition-all duration-300">
+      
+      <!-- Tiêu đề lớn chuẩn Vinalink Kiosk -->
+      <div class="max-w-3xl space-y-3">
+        <h2 class="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-slate-900 leading-tight">
+          SINH VIÊN VUI LÒNG ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ
+        </h2>
+        <p class="text-base sm:text-xl text-slate-500 font-medium">
+          Ý kiến của bạn giúp Nhà trường phục vụ ngày càng tốt hơn.
+        </p>
+      </div>
+
+      <!-- 3 Nút mặt cảm xúc to đùng chạm siêu đã -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8 w-full max-w-4xl">
+        
+        <!-- Nút 1: Rất hài lòng -->
+        <button type="button" class="rating-card group p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200/90 hover:border-emerald-500 shadow-sm hover:shadow-xl active:scale-[0.96] transition-all flex flex-col items-center gap-4 cursor-pointer" data-rating="rat-hai-long">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-emerald-50 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <!-- Mặt cười tươi rất hài lòng -->
+            <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24" aria-hidden="true">
+              <circle cx="60" cy="60" r="57" fill="#22c55e" />
+              <g fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M33 50 Q41 39 49 50" fill="none" />
+                <path d="M71 50 Q79 39 87 50" fill="none" />
+                <path d="M32 65 Q60 71 88 65 Q86 99 60 99 Q34 99 32 65 Z" fill="#ffffff" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+          <span class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+            Rất hài lòng
+          </span>
+        </button>
+
+        <!-- Nút 2: Hài lòng -->
+        <button type="button" class="rating-card group p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200/90 hover:border-amber-500 shadow-sm hover:shadow-xl active:scale-[0.96] transition-all flex flex-col items-center gap-4 cursor-pointer" data-rating="hai-long">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-amber-50 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <!-- Mặt cười nhẹ hài lòng -->
+            <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24" aria-hidden="true">
+              <circle cx="60" cy="60" r="57" fill="#eab308" />
+              <g fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="42" cy="48" r="7" stroke="none" fill="#ffffff" />
+                <circle cx="78" cy="48" r="7" stroke="none" fill="#ffffff" />
+                <path d="M37 72 Q60 92 83 72" fill="none" />
+              </g>
+            </svg>
+          </div>
+          <span class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
+            Hài lòng
+          </span>
+        </button>
+
+        <!-- Nút 3: Chưa hài lòng -->
+        <button type="button" class="rating-card group p-6 sm:p-8 rounded-3xl bg-white border-2 border-slate-200/90 hover:border-rose-500 shadow-sm hover:shadow-xl active:scale-[0.96] transition-all flex flex-col items-center gap-4 cursor-pointer" data-rating="chua-hai-long">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-rose-50 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <!-- Mặt buồn / chưa hài lòng -->
+            <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24" aria-hidden="true">
+              <circle cx="60" cy="60" r="57" fill="#ef4444" />
+              <g fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M31 41 L47 35" fill="none" stroke-width="5" />
+                <path d="M73 35 L89 41" fill="none" stroke-width="5" />
+                <circle cx="42" cy="53" r="7" stroke="none" fill="#ffffff" />
+                <circle cx="78" cy="53" r="7" stroke="none" fill="#ffffff" />
+                <path d="M39 89 Q60 71 81 89" fill="none" />
+              </g>
+            </svg>
+          </div>
+          <span class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-rose-600 transition-colors">
+            Chưa hài lòng
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ================= BƯỚC 2A: KHI CHỌN "RẤT HÀI LÒNG" HOẶC "HÀI LÒNG" ================= -->
+    <div id="stepSatisfied" class="hidden flex-col items-center max-w-3xl mx-auto w-full space-y-6 transition-all duration-300">
+      
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Bạn hài lòng về bộ phận / dịch vụ nào?
+        </h2>
+        <p class="text-base text-slate-500 font-medium">
+          Có thể chọn một hoặc nhiều bộ phận bên dưới.
+        </p>
+      </div>
+
+      <!-- Danh sách chọn bộ phận (PĐT, Tuyển Sinh, Giảng Viên, CSVC...) -->
+      <div id="satisfiedDeptsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full pt-2">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Ý kiến thêm / Góp ý -->
+      <div class="w-full space-y-2 pt-2">
+        <label class="block text-sm font-bold text-slate-700">
+          Bạn có ý kiến gì thêm không? <span class="text-slate-400 font-normal">(không bắt buộc)</span>
+        </label>
+        <textarea id="satisfiedCommentInput" rows="3" placeholder="Chia sẻ thêm điều bạn tâm đắc hoặc lời nhắn gửi tới thầy cô, cán bộ nhà trường..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:outline-none text-base resize-none transition-colors"></textarea>
+      </div>
+
+      <!-- Thanh điều hướng chân trang -->
+      <div class="flex items-center justify-between w-full pt-4 border-t border-slate-200">
+        <button type="button" id="backFromSatisfiedBtn" class="flex items-center gap-2 px-6 py-3.5 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-base transition-colors active:scale-95">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>Quay lại</span>
+        </button>
+
+        <button type="button" id="submitSatisfiedBtn" class="flex items-center gap-2 px-8 py-3.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-base shadow-md shadow-brand-500/25 transition-all active:scale-95">
+          <span>Gửi đánh giá</span>
+          <i data-lucide="check" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ================= BƯỚC 2B: KHI CHỌN "CHƯA HÀI LÒNG" ================= -->
+    <div id="stepUnsatisfied" class="hidden flex-col items-center max-w-3xl mx-auto w-full space-y-6 transition-all duration-300">
+      
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Bạn chưa hài lòng về bộ phận / nội dung nào?
+        </h2>
+        <p class="text-base text-slate-500 font-medium">
+          Chọn bộ phận để nhà trường kịp thời kiểm tra và xử lý.
+        </p>
+      </div>
+
+      <!-- Danh sách chọn bộ phận (PĐT, Tuyển Sinh, Giảng Viên, CSVC...) -->
+      <div id="unsatisfiedDeptsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full pt-2">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Ý kiến phản ánh chi tiết -->
+      <div class="w-full space-y-2 pt-2">
+        <label class="block text-sm font-bold text-slate-700">
+          Ý kiến phản ánh chi tiết: <span class="text-slate-400 font-normal">(ghi rõ phòng / vấn đề gặp phải)</span>
+        </label>
+        <textarea id="unsatisfiedCommentInput" rows="3" placeholder="Ví dụ: Cổng đăng ký tín chỉ bị nghẽn mạng, điều hòa phòng 304 hỏng, thời gian trả bảng điểm lâu..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:outline-none text-base resize-none transition-colors"></textarea>
+      </div>
+
+      <!-- Thanh điều hướng chân trang -->
+      <div class="flex items-center justify-between w-full pt-4 border-t border-slate-200">
+        <button type="button" id="backFromUnsatisfiedBtn" class="flex items-center gap-2 px-6 py-3.5 rounded-full border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-base transition-colors active:scale-95">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>Quay lại</span>
+        </button>
+
+        <button type="button" id="submitUnsatisfiedBtn" class="flex items-center gap-2 px-8 py-3.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-base shadow-md shadow-brand-500/25 transition-all active:scale-95">
+          <span>Gửi đánh giá</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ================= BƯỚC 3: MÀN HÌNH CẢM ƠN (THANK YOU SCREEN) ================= -->
+    <div id="stepThanks" class="hidden flex-col items-center justify-center text-center space-y-6 max-w-2xl mx-auto transition-all duration-300 py-8">
+      
+      <!-- Big Check Icon -->
+      <div class="w-24 h-24 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-inner">
+        <i data-lucide="check" class="w-12 h-12 stroke-[3]"></i>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          NHÀ TRƯỜNG TRÂN TRỌNG CẢM ƠN!
+        </h2>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-lg mx-auto">
+          Cảm ơn bạn đã dành thời gian đánh giá. Những ý kiến đóng góp của bạn là cơ sở để Nhà trường không ngừng cải thiện chất lượng phục vụ và nâng cao trải nghiệm sinh viên.
+        </p>
+      </div>
+
+      <!-- Auto Reset Counter with countdown progress bar -->
+      <div class="w-full max-w-xs space-y-2 pt-4">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span>Tự động quay lại sau</span>
+          <span id="countdownTimer" class="font-bold text-brand-600">5s</span>
+        </div>
+        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+          <div id="countdownProgressBar" class="h-full bg-brand-500 transition-all duration-1000 ease-linear w-full"></div>
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button type="button" id="newRatingNowBtn" class="px-6 py-3 rounded-full bg-slate-900 hover:bg-black text-white font-bold text-sm transition-all active:scale-95 flex items-center gap-2">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>Đánh giá lượt mới</span>
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ================= MODAL BÁO CÁO KẾT QUẢ CHO QUẢN LÝ ================= -->
+  <div id="reportModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-200">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center">
+            <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Thống Kê Đánh Giá Tại Quầy</h3>
+            <p class="text-xs text-slate-500">Dữ liệu thời gian thực</p>
+          </div>
+        </div>
+        <button id="closeReportBtn" class="p-2 rounded-full hover:bg-slate-200 text-slate-500 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- 3 Stats cards -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <span class="text-xs font-bold text-emerald-800 uppercase">Rất hài lòng</span>
+            <div id="statGreatCount" class="text-2xl font-black text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+            <span class="text-xs font-bold text-amber-800 uppercase">Hài lòng</span>
+            <div id="statGoodCount" class="text-2xl font-black text-amber-700 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+            <span class="text-xs font-bold text-rose-800 uppercase">Chưa hài lòng</span>
+            <div id="statBadCount" class="text-2xl font-black text-rose-700 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Danh sách phản hồi gần đây -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Đánh giá gần đây nhất</h4>
+          <div id="recentFeedbacksList" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
+        <span>Tự động lưu vào bộ nhớ máy</span>
+        <button id="clearDataBtn" class="text-rose-600 hover:underline font-semibold">Xóa dữ liệu test</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

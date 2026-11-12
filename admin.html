@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Quản Trị & Báo Cáo - Khảo Sát Chất Lượng Học Đường</title>
+  
+  <!-- Font chữ tiếng Việt hiện đại: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#ea580c',
+              600: '#c2410c',
+              700: '#9a3412',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Top Admin Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Brand & Admin Tag -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-9 h-9 rounded-xl bg-brand-500 text-white flex items-center justify-center font-bold shadow-sm hover:bg-brand-600 transition-colors" title="Về màn hình Kiosk">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">HỆ THỐNG QUẢN TRỊ & BÁO CÁO</h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white">ADMIN PORTAL</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">Phòng Khảo thí & Đảm bảo Chất lượng Đào tạo</p>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+          <i data-lucide="tablet" class="w-4 h-4 text-brand-600"></i>
+          <span>Mở máy Kiosk đánh giá</span>
+        </a>
+
+        <button id="exportCsvBtn" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-bold shadow-sm transition-all">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Xuất Excel / CSV</span>
+        </button>
+
+        <button id="resetDemoBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" title="Nạp lại dữ liệu mẫu">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full flex-1 space-y-6">
+
+    <!-- KPI Cards Grid (4 Thống kê trọng điểm) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- Card 1: Tổng lượt đánh giá -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tổng lượt đánh giá</span>
+          <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiTotal" class="text-3xl font-black text-slate-900">0</span>
+          <span class="text-xs text-slate-400 font-medium">lượt gửi</span>
+        </div>
+        <p class="text-[11px] text-slate-500">Cập nhật tự động theo thời gian thực</p>
+      </div>
+
+      <!-- Card 2: Rất hài lòng -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tỷ lệ Rất hài lòng</span>
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="smile" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiGreatRate" class="text-3xl font-black text-emerald-600">0%</span>
+          <span id="kpiGreatCount" class="text-xs text-slate-400 font-medium">(0 lượt)</span>
+        </div>
+        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+          <div id="barGreat" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Hài lòng -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tỷ lệ Hài lòng</span>
+          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiGoodRate" class="text-3xl font-black text-amber-500">0%</span>
+          <span id="kpiGoodCount" class="text-xs text-slate-400 font-medium">(0 lượt)</span>
+        </div>
+        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+          <div id="barGood" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Chưa hài lòng -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tỷ lệ Chưa hài lòng</span>
+          <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpiBadRate" class="text-3xl font-black text-rose-500">0%</span>
+          <span id="kpiBadCount" class="text-xs text-slate-400 font-medium">(0 lượt)</span>
+        </div>
+        <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+          <div id="barBad" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Charts Section (Biểu đồ phân tích) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Biểu đồ tròn: Cơ cấu mức độ hài lòng -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Phân Bổ Mức Độ Hài Lòng</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Tỷ lệ phần trăm các phản hồi</p>
+        </div>
+        <div class="h-56 relative flex items-center justify-center my-2">
+          <canvas id="satisfactionPieChart"></canvas>
+        </div>
+        <div class="flex items-center justify-around text-xs font-medium text-slate-600 pt-3 border-t border-slate-100">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Rất hài lòng</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Hài lòng</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Chưa hài lòng</span>
+        </div>
+      </div>
+
+      <!-- Biểu đồ cột: Thống kê theo từng Bộ Phận -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm lg:col-span-2 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Tần Suất Phản Hồi Theo Bộ Phận / Dịch Vụ</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Số lượt khen ngợi và phản ánh theo từng đơn vị</p>
+        </div>
+        <div class="h-56 relative my-2">
+          <canvas id="departmentsBarChart"></canvas>
+        </div>
+        <div class="text-[11px] text-slate-400 text-right pt-2 border-t border-slate-100">
+          Dữ liệu trực quan hóa tự động
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Detailed Data Table Section -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+      
+      <!-- Table Filters & Header -->
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Chi Tiết Các Lượt Đánh Giá & Ý Kiến Đóng Góp</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Theo dõi phản ánh cụ thể của sinh viên</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Search box -->
+          <div class="relative min-w-[180px]">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm nội dung..." class="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+
+          <!-- Rating Filter -->
+          <select id="ratingFilter" class="px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">Tất cả mức độ</option>
+            <option value="rat-hai-long">🟢 Rất hài lòng</option>
+            <option value="hai-long">🟡 Hài lòng</option>
+            <option value="chua-hai-long">🔴 Chưa hài lòng</option>
+          </select>
+
+          <!-- Department Filter -->
+          <select id="deptFilter" class="px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="all">Tất cả bộ phận</option>
+            <option value="Phòng Đào Tạo">Phòng Đào Tạo (PĐT)</option>
+            <option value="Phòng Tuyển Sinh">Phòng Tuyển Sinh</option>
+            <option value="Giảng Viên">Giảng Viên & Giảng Dạy</option>
+            <option value="Cơ Sở Vật Chất">Cơ Sở Vật Chất (CSVC)</option>
+            <option value="Công Tác Sinh Viên">Công Tác Sinh Viên (CTSV)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+              <th class="py-3.5 px-4 w-12 text-center">STT</th>
+              <th class="py-3.5 px-4 w-36">Thời gian</th>
+              <th class="py-3.5 px-4 w-32">Mức độ</th>
+              <th class="py-3.5 px-4 w-48">Bộ phận liên quan</th>
+              <th class="py-3.5 px-4">Ý kiến đóng góp / Phản ánh cụ thể</th>
+              <th class="py-3.5 px-4 w-20 text-center">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="evalTableBody" class="divide-y divide-slate-100">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="tableEmptyState" class="hidden py-12 text-center text-slate-400 space-y-2">
+        <i data-lucide="inbox" class="w-8 h-8 mx-auto"></i>
+        <p class="text-xs">Không tìm thấy bản ghi nào phù hợp với bộ lọc.</p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Hệ thống khảo sát chất lượng dịch vụ giáo dục</div>
+      <div>Dữ liệu đồng bộ trực tiếp với máy Kiosk tại quầy</div>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+

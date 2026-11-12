@@ -1,0 +1,71 @@
+/* Kiosk Touch Optimizations & Department Selector Cards */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Big Rating Cards */
+.rating-card {
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.15s ease, 
+              box-shadow 0.15s ease;
+}
+
+/* Department Selection Cards (PĐT, Tuyển sinh, Giảng viên, CSVC...) */
+.dept-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 2px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  text-align: left;
+}
+
+.dept-pill:hover {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+}
+
+.dept-pill:active {
+  transform: scale(0.98);
+}
+
+.dept-pill.selected {
+  border-color: #ea580c;
+  background-color: #fff7ed;
+  color: #c2410c;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+}
+
+.dept-pill .pill-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 2px solid #cbd5e1;
+  color: transparent;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.dept-pill.selected .pill-check {
+  border-color: #ea580c;
+  background-color: #ea580c;
+  color: #ffffff;
+}
+
+/* Modal Open */
+#reportModal.open {
+  opacity: 1;
+  pointer-events: auto;
+}

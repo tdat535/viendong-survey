@@ -12,12 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS CDN (chặn Cloudflare Rocket Loader trì hoãn CSS) -->
+  <script data-cfasync="false" src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script data-cfasync="false" src="https://unpkg.com/lucide@latest"></script>
 
-  <script>
+  <script data-cfasync="false">
     tailwind.config = {
       theme: {
         extend: {
@@ -301,8 +301,8 @@
 
   </main>
 
-  <script data-cfasync="false" src="app.js?v=6"></script>
-  <script>
+  <script data-cfasync="false" src="kiosk.js"></script>
+  <script data-cfasync="false">
     function hidePreloader() {
       const loader = document.getElementById("pagePreloader");
       if (loader && !loader.classList.contains("loaded")) {

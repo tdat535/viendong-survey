@@ -132,15 +132,21 @@ const tableEmptyState = document.getElementById("tableEmptyState");
 const exportCsvBtn = document.getElementById("exportCsvBtn");
 const resetDemoBtn = document.getElementById("resetDemoBtn");
 
-// Khởi chạy khi load trang
-document.addEventListener("DOMContentLoaded", () => {
+// Khởi chạy an toàn (kể cả khi Cloudflare Rocket Loader tải script sau DOMContentLoaded)
+function initAdminApp() {
   loadData();
   renderKPIs();
   renderCharts();
   renderTable();
   setupEvents();
-  lucide.createIcons();
-});
+  if (typeof lucide !== "undefined") lucide.createIcons();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAdminApp);
+} else {
+  initAdminApp();
+}
 
 // Load dữ liệu từ MySQL qua PHP API (fallback LocalStorage)
 async function loadData() {

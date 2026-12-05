@@ -99,13 +99,19 @@ const countdownTimer = document.getElementById("countdownTimer");
 const countdownProgressBar = document.getElementById("countdownProgressBar");
 const newRatingNowBtn = document.getElementById("newRatingNowBtn");
 
-// Khởi chạy
-document.addEventListener("DOMContentLoaded", () => {
+// Khởi chạy an toàn (kể cả khi Cloudflare Rocket Loader tải script sau DOMContentLoaded)
+function initKioskApp() {
   loadStoredHistory();
   renderDepartmentCards();
   setupEventListeners();
   if (typeof lucide !== "undefined") lucide.createIcons();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initKioskApp);
+} else {
+  initKioskApp();
+}
 
 // Render 6 thẻ chọn bộ phận (All-in-One gọn đẹp trên iPad)
 function renderDepartmentCards() {

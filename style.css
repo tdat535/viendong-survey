@@ -1,26 +1,67 @@
-/* Kiosk Touch Optimizations & Department Selector Cards */
+/* Kiosk Touch Optimizations – All-in-One 3D Kiosk Style (iPad Optimized) */
 
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Big Rating Cards */
-.rating-card {
-  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), 
-              border-color 0.15s ease, 
-              box-shadow 0.15s ease;
+/* 3D Glossy Circular Face Buttons (Kiểu 1) */
+.face-3d {
+  box-shadow:
+    0 10px 20px -6px rgba(0, 0, 0, 0.18),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.14),
+    inset 0 5px 8px rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.18s ease,
+              opacity 0.18s ease;
 }
 
-/* Department Selection Cards (PĐT, Tuyển sinh, Giảng viên, CSVC...) */
+.rating-btn:active .face-3d {
+  transform: scale(0.92);
+}
+
+.rating-btn.selected .face-3d {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 7px #ea580c,
+    0 14px 26px -6px rgba(234, 88, 12, 0.35),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.14),
+    inset 0 5px 8px rgba(255, 255, 255, 0.38);
+}
+
+.rating-group.has-selection .rating-btn:not(.selected) {
+  opacity: 0.5;
+}
+
+.rating-group.has-selection .rating-btn:not(.selected):hover {
+  opacity: 0.85;
+}
+
+/* Shake animation when user taps Submit without picking a rating */
+@keyframes kShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake-error {
+  animation: kShake 0.38s ease-in-out;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+/* Department Selection Pills (All-in-One iPad Touch Targets) */
 .dept-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 16px 20px;
-  border-radius: 20px;
+  padding: 10px 13px;
+  border-radius: 14px;
   border: 2px solid #e2e8f0;
-  background-color: #ffffff;
+  background-color: #f8fafc;
   color: #1e293b;
   cursor: pointer;
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -30,32 +71,33 @@
 
 .dept-pill:hover {
   border-color: #cbd5e1;
-  background-color: #f8fafc;
+  background-color: #ffffff;
 }
 
 .dept-pill:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .dept-pill.selected {
   border-color: #ea580c;
   background-color: #fff7ed;
   color: #c2410c;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.14);
 }
 
 .dept-pill .pill-check {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
   border: 2px solid #cbd5e1;
+  background-color: #ffffff;
   color: transparent;
   transition: all 0.15s ease;
   flex-shrink: 0;
-  margin-left: 12px;
+  margin-left: 8px;
 }
 
 .dept-pill.selected .pill-check {
@@ -64,8 +106,27 @@
   color: #ffffff;
 }
 
-/* Modal Open */
-#reportModal.open {
-  opacity: 1;
-  pointer-events: auto;
+/* Khóa cứng kích thước logo ngay từ mili-giây đầu tiên (chống giật FOUC) */
+.header-logo {
+  height: 54px;
+  max-height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .header-logo {
+    height: 44px;
+    max-height: 46px;
+  }
+}
+
+@media (max-height: 700px) {
+  .header-logo {
+    height: 44px;
+    max-height: 48px;
+  }
+  .dept-pill {
+    padding: 8px 11px;
+  }
 }

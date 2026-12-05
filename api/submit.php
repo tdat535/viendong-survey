@@ -21,7 +21,7 @@ if (!$data) {
 }
 
 $rating = trim($data['rating'] ?? '');
-$validRatings = ['rat-hai-long', 'hai-long', 'chua-hai-long'];
+$validRatings = ['rat-te', 'chua-tot', 'binh-thuong', 'tot', 'rat-tot'];
 
 if (!in_array($rating, $validRatings, true)) {
     http_response_code(400);

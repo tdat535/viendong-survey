@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Xem Trước 4 Kiểu Giao Diện Kiosk iPad – Cao Đẳng Viễn Đông</title>
+  <link rel="icon" href="logo1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Be Vietnam Pro"', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 500: '#ea580c', 600: '#c2410c', 700: '#9a3412' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    .tab-btn.active {
+      background-color: #ea580c;
+      color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    }
+    .face-3d {
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.16), inset 0 -6px 10px rgba(0, 0, 0, 0.12), inset 0 6px 10px rgba(255, 255, 255, 0.35);
+    }
+    .face-3d:active {
+      transform: scale(0.93);
+    }
+    .aio-face.selected {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px #ffffff, 0 0 0 7px #ea580c;
+    }
+    .aio-dept.selected {
+      border-color: #ea580c;
+      background-color: #fff7ed;
+      color: #c2410c;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 h-[100dvh] flex flex-col font-sans select-none antialiased overflow-hidden">
+
+  <!-- Thanh chuyển đổi 4 kiểu xem trước (chỉ có ở trang preview) -->
+  <div class="bg-slate-900 text-white px-3 py-2 flex flex-wrap items-center justify-center gap-2 shrink-0 z-50">
+    <span class="text-xs font-bold text-slate-400 mr-1 hidden sm:inline">CHỌN KIỂU XEM TRƯỚC:</span>
+    <button type="button" onclick="switchStyle(1)" id="tab1" class="tab-btn active px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 transition-all cursor-pointer">
+      1. Nút tròn nổi (Sân bay)
+    </button>
+    <button type="button" onclick="switchStyle(2)" id="tab2" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 transition-all cursor-pointer">
+      2. Thẻ vuông Pastel + ★
+    </button>
+    <button type="button" onclick="switchStyle(3)" id="tab3" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 transition-all cursor-pointer">
+      3. 2 Hàng (3 trên – 2 dưới)
+    </button>
+    <button type="button" onclick="switchStyle(4)" id="tab4" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 transition-all cursor-pointer">
+      4. All-in-One 1 màn hình
+    </button>
+  </div>
+
+  <!-- Header trường chung cho cả 4 kiểu -->
+  <header class="bg-white border-b border-slate-200/80 shrink-0">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center">
+      <img src="logo1.png" alt="Trường Cao Đẳng Viễn Đông" style="height: 54px; width: auto; object-fit: contain;">
+    </div>
+    <div class="h-1 bg-brand-500 w-full"></div>
+  </header>
+
+  <!-- Container hiển thị kiểu đang chọn -->
+  <main class="flex-1 min-h-0 flex flex-col max-w-6xl mx-auto w-full px-4 sm:px-8 py-4 sm:py-6 overflow-y-auto sm:overflow-hidden">
+
+    <!-- ========================================================================= -->
+    <!-- KIỂU 1: NÚT TRÒN NỔI KHÔNG KHUNG (CHUẨN SÂN BAY / NGÂN HÀNG)             -->
+    <!-- ========================================================================= -->
+    <section id="style1" class="style-view flex-1 flex flex-col items-center justify-center text-center gap-8 sm:gap-10">
+      <div class="space-y-2 max-w-3xl">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-brand-700 text-xs font-bold tracking-wider uppercase">
+          Khảo sát chất lượng phục vụ
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight text-slate-900 leading-tight" style="text-wrap: balance;">
+          SINH VIÊN VUI LÒNG ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ
+        </h2>
+        <p class="text-sm sm:text-lg text-slate-500 font-medium">
+          Chạm vào biểu tượng cảm xúc bên dưới — ý kiến của bạn giúp Nhà trường phục vụ tốt hơn.
+        </p>
+      </div>
+
+      <!-- Dải 5 nút tròn 3D nổi đặt trên khung nền trắng nhẹ -->
+      <div class="w-full max-w-5xl bg-white rounded-[2.5rem] border border-slate-200/80 shadow-lg shadow-slate-200/60 px-6 sm:px-10 py-8 sm:py-12">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-6 sm:gap-4 items-center justify-items-center">
+          
+          <button type="button" class="group flex flex-col items-center gap-3.5 cursor-pointer" onclick="demoClick('Rất tệ (1đ)')">
+            <div class="face-3d w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-red-400 to-red-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24">
+                <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M30 38 L49 46" fill="none" stroke-width="6" /><path d="M90 38 L71 46" fill="none" stroke-width="6" />
+                  <circle cx="42" cy="56" r="7" stroke="none" /><circle cx="78" cy="56" r="7" stroke="none" />
+                  <path d="M36 91 Q60 67 84 91" fill="none" />
+                </g>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-extrabold text-slate-800 group-hover:text-red-600 transition-colors">Rất tệ</span>
+          </button>
+
+          <button type="button" class="group flex flex-col items-center gap-3.5 cursor-pointer" onclick="demoClick('Chưa tốt (2đ)')">
+            <div class="face-3d w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-orange-400 to-orange-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24">
+                <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="42" cy="50" r="7" stroke="none" /><circle cx="78" cy="50" r="7" stroke="none" />
+                  <path d="M38 86 Q60 72 82 86" fill="none" />
+                </g>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-extrabold text-slate-800 group-hover:text-orange-600 transition-colors">Chưa tốt</span>
+          </button>
+
+          <button type="button" class="group flex flex-col items-center gap-3.5 cursor-pointer" onclick="demoClick('Bình thường (3đ)')">
+            <div class="face-3d w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24">
+                <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="42" cy="49" r="7" stroke="none" /><circle cx="78" cy="49" r="7" stroke="none" />
+                  <line x1="38" y1="79" x2="82" y2="79" />
+                </g>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-extrabold text-slate-800 group-hover:text-amber-600 transition-colors">Bình thường</span>
+          </button>
+
+          <button type="button" class="group flex flex-col items-center gap-3.5 cursor-pointer" onclick="demoClick('Tốt (4đ)')">
+            <div class="face-3d w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-lime-400 to-lime-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24">
+                <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="42" cy="48" r="7" stroke="none" /><circle cx="78" cy="48" r="7" stroke="none" />
+                  <path d="M37 72 Q60 92 83 72" fill="none" />
+                </g>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-extrabold text-slate-800 group-hover:text-lime-600 transition-colors">Tốt</span>
+          </button>
+
+          <button type="button" class="group col-span-2 sm:col-span-1 flex flex-col items-center gap-3.5 cursor-pointer" onclick="demoClick('Rất tốt (5đ)')">
+            <div class="face-3d w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24">
+                <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M33 50 Q41 39 49 50" fill="none" /><path d="M71 50 Q79 39 87 50" fill="none" />
+                  <path d="M32 65 Q60 71 88 65 Q86 99 60 99 Q34 99 32 65 Z" fill="#fff" stroke-width="3" />
+                </g>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-extrabold text-slate-800 group-hover:text-emerald-600 transition-colors">Rất tốt</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- KIỂU 2: THẺ VUÔNG CÂN ĐỐI + NỀN MÀU PASTEL + SỐ SAO ★                     -->
+    <!-- ========================================================================= -->
+    <section id="style2" class="style-view hidden flex-1 flex-col items-center justify-center text-center gap-7 sm:gap-9">
+      <div class="space-y-2 max-w-3xl">
+        <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight text-slate-900 leading-tight" style="text-wrap: balance;">
+          SINH VIÊN VUI LÒNG ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ
+        </h2>
+        <p class="text-sm sm:text-lg text-slate-500 font-medium">
+          Ý kiến của bạn giúp Nhà trường phục vụ ngày càng tốt hơn.
+        </p>
+      </div>
+
+      <!-- 5 Thẻ hình vuông cân đối (aspect-square), không kéo dài ngoằng -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 sm:gap-4 w-full max-w-5xl">
+        
+        <button type="button" onclick="demoClick('Rất tệ (1★)')" class="group sm:aspect-square p-4 rounded-3xl bg-red-50/80 hover:bg-red-100/80 border-2 border-red-200 hover:border-red-500 shadow-sm hover:shadow-lg active:scale-95 transition-all flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+          <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition-transform">
+            <circle cx="60" cy="60" r="57" fill="#ef4444" />
+            <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M30 38 L49 46" fill="none" /><path d="M90 38 L71 46" fill="none" /><circle cx="42" cy="55" r="6.5" stroke="none" /><circle cx="78" cy="55" r="6.5" stroke="none" /><path d="M36 90 Q60 66 84 90" fill="none" /></g>
+          </svg>
+          <span class="text-base sm:text-lg font-extrabold text-red-700">Rất tệ</span>
+          <span class="text-xs font-bold tracking-widest text-red-400">★☆☆☆☆</span>
+        </button>
+
+        <button type="button" onclick="demoClick('Chưa tốt (2★)')" class="group sm:aspect-square p-4 rounded-3xl bg-orange-50/80 hover:bg-orange-100/80 border-2 border-orange-200 hover:border-orange-500 shadow-sm hover:shadow-lg active:scale-95 transition-all flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+          <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition-transform">
+            <circle cx="60" cy="60" r="57" fill="#f97316" />
+            <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="50" r="6.5" stroke="none" /><circle cx="78" cy="50" r="6.5" stroke="none" /><path d="M38 85 Q60 71 82 85" fill="none" /></g>
+          </svg>
+          <span class="text-base sm:text-lg font-extrabold text-orange-700">Chưa tốt</span>
+          <span class="text-xs font-bold tracking-widest text-orange-400">★★☆☆☆</span>
+        </button>
+
+        <button type="button" onclick="demoClick('Bình thường (3★)')" class="group sm:aspect-square p-4 rounded-3xl bg-amber-50/80 hover:bg-amber-100/80 border-2 border-amber-200 hover:border-amber-500 shadow-sm hover:shadow-lg active:scale-95 transition-all flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+          <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition-transform">
+            <circle cx="60" cy="60" r="57" fill="#eab308" />
+            <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="49" r="6.5" stroke="none" /><circle cx="78" cy="49" r="6.5" stroke="none" /><line x1="38" y1="78" x2="82" y2="78" /></g>
+          </svg>
+          <span class="text-base sm:text-lg font-extrabold text-amber-800">Bình thường</span>
+          <span class="text-xs font-bold tracking-widest text-amber-500">★★★☆☆</span>
+        </button>
+
+        <button type="button" onclick="demoClick('Tốt (4★)')" class="group sm:aspect-square p-4 rounded-3xl bg-lime-50/80 hover:bg-lime-100/80 border-2 border-lime-200 hover:border-lime-500 shadow-sm hover:shadow-lg active:scale-95 transition-all flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+          <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition-transform">
+            <circle cx="60" cy="60" r="57" fill="#84cc16" />
+            <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="48" r="6.5" stroke="none" /><circle cx="78" cy="48" r="6.5" stroke="none" /><path d="M37 72 Q60 92 83 72" fill="none" /></g>
+          </svg>
+          <span class="text-base sm:text-lg font-extrabold text-lime-800">Tốt</span>
+          <span class="text-xs font-bold tracking-widest text-lime-600">★★★★☆</span>
+        </button>
+
+        <button type="button" onclick="demoClick('Rất tốt (5★)')" class="group col-span-2 sm:col-span-1 sm:aspect-square p-4 rounded-3xl bg-emerald-50/80 hover:bg-emerald-100/80 border-2 border-emerald-200 hover:border-emerald-500 shadow-sm hover:shadow-lg active:scale-95 transition-all flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+          <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition-transform">
+            <circle cx="60" cy="60" r="57" fill="#22c55e" />
+            <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M33 50 Q41 39 49 50" fill="none" /><path d="M71 50 Q79 39 87 50" fill="none" /><path d="M32 65 Q60 71 88 65 Q86 99 60 99 Q34 99 32 65 Z" fill="#fff" stroke-width="3" /></g>
+          </svg>
+          <span class="text-base sm:text-lg font-extrabold text-emerald-800">Rất tốt</span>
+          <span class="text-xs font-bold tracking-widest text-emerald-500">★★★★★</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- KIỂU 3: BỐ CỤC 2 HÀNG (3 THẺ TRÊN + 2 THẺ DƯỚI CĂN GIỮA TO RỘNG)          -->
+    <!-- ========================================================================= -->
+    <section id="style3" class="style-view hidden flex-1 flex-col items-center justify-center text-center gap-6">
+      <div class="space-y-1.5 max-w-3xl">
+        <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight text-slate-900 leading-tight" style="text-wrap: balance;">
+          SINH VIÊN VUI LÒNG ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ
+        </h2>
+        <p class="text-sm sm:text-lg text-slate-500 font-medium">
+          Ý kiến của bạn giúp Nhà trường phục vụ ngày càng tốt hơn.
+        </p>
+      </div>
+
+      <div class="w-full max-w-4xl space-y-4">
+        <!-- Hàng 1: 3 thẻ (Rất tốt - Tốt - Bình thường) hoặc (Rất tệ - Chưa tốt - Bình thường) -->
+        <div class="grid grid-cols-3 gap-4">
+          <button type="button" onclick="demoClick('Rất tốt')" class="group p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-4 cursor-pointer">
+            <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform">
+              <circle cx="60" cy="60" r="57" fill="#22c55e" />
+              <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M33 50 Q41 39 49 50" fill="none" /><path d="M71 50 Q79 39 87 50" fill="none" /><path d="M32 65 Q60 71 88 65 Q86 99 60 99 Q34 99 32 65 Z" fill="#fff" stroke-width="3" /></g>
+            </svg>
+            <div class="text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-slate-900 group-hover:text-emerald-600">Rất tốt</div>
+              <div class="text-xs text-slate-400 font-semibold">5 / 5 điểm</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="demoClick('Tốt')" class="group p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200 hover:border-lime-500 shadow-sm hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-4 cursor-pointer">
+            <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform">
+              <circle cx="60" cy="60" r="57" fill="#84cc16" />
+              <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="48" r="6.5" stroke="none" /><circle cx="78" cy="48" r="6.5" stroke="none" /><path d="M37 72 Q60 92 83 72" fill="none" /></g>
+            </svg>
+            <div class="text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-slate-900 group-hover:text-lime-600">Tốt</div>
+              <div class="text-xs text-slate-400 font-semibold">4 / 5 điểm</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="demoClick('Bình thường')" class="group p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-4 cursor-pointer">
+            <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform">
+              <circle cx="60" cy="60" r="57" fill="#eab308" />
+              <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="49" r="6.5" stroke="none" /><circle cx="78" cy="49" r="6.5" stroke="none" /><line x1="38" y1="78" x2="82" y2="78" /></g>
+            </svg>
+            <div class="text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-slate-900 group-hover:text-amber-600">Bình thường</div>
+              <div class="text-xs text-slate-400 font-semibold">3 / 5 điểm</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Hàng 2: 2 thẻ căn giữa -->
+        <div class="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <button type="button" onclick="demoClick('Chưa tốt')" class="group p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200 hover:border-orange-500 shadow-sm hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-4 cursor-pointer">
+            <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform">
+              <circle cx="60" cy="60" r="57" fill="#f97316" />
+              <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="50" r="6.5" stroke="none" /><circle cx="78" cy="50" r="6.5" stroke="none" /><path d="M38 85 Q60 71 82 85" fill="none" /></g>
+            </svg>
+            <div class="text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-slate-900 group-hover:text-orange-600">Chưa tốt</div>
+              <div class="text-xs text-slate-400 font-semibold">2 / 5 điểm</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="demoClick('Rất tệ')" class="group p-5 sm:p-6 rounded-3xl bg-white border-2 border-slate-200 hover:border-red-500 shadow-sm hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-4 cursor-pointer">
+            <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 group-hover:scale-105 transition-transform">
+              <circle cx="60" cy="60" r="57" fill="#ef4444" />
+              <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M30 38 L49 46" fill="none" /><path d="M90 38 L71 46" fill="none" /><circle cx="42" cy="55" r="6.5" stroke="none" /><circle cx="78" cy="55" r="6.5" stroke="none" /><path d="M36 90 Q60 66 84 90" fill="none" /></g>
+            </svg>
+            <div class="text-left">
+              <div class="text-lg sm:text-2xl font-extrabold text-slate-900 group-hover:text-red-600">Rất tệ</div>
+              <div class="text-xs text-slate-400 font-semibold">1 / 5 điểm</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- KIỂU 4: ALL-IN-ONE 1 MÀN HÌNH DUY NHẤT (KHÔNG CẦN CHUYỂN TRANG)           -->
+    <!-- ========================================================================= -->
+    <section id="style4" class="style-view hidden flex-1 min-h-0 flex-col justify-between gap-3 max-w-5xl mx-auto w-full">
+      <div class="text-center">
+        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-slate-900">
+          ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ
+        </h2>
+      </div>
+
+      <!-- Khối 1: Chọn mức độ (1 chạm) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 text-center">1. Chọn mức độ hài lòng của bạn</div>
+        <div class="grid grid-cols-5 gap-2 sm:gap-4 justify-items-center">
+          <button type="button" onclick="selectAioRating(this)" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="aio-face w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-red-500 flex items-center justify-center transition-all">
+              <svg viewBox="0 0 120 120" class="w-12 h-12"><g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round"><path d="M30 38 L49 46" fill="none" /><path d="M90 38 L71 46" fill="none" /><circle cx="42" cy="55" r="7" stroke="none" /><circle cx="78" cy="55" r="7" stroke="none" /><path d="M36 90 Q60 66 84 90" fill="none" /></g></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">Rất tệ</span>
+          </button>
+          <button type="button" onclick="selectAioRating(this)" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="aio-face w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-orange-500 flex items-center justify-center transition-all">
+              <svg viewBox="0 0 120 120" class="w-12 h-12"><g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round"><circle cx="42" cy="50" r="7" stroke="none" /><circle cx="78" cy="50" r="7" stroke="none" /><path d="M38 85 Q60 71 82 85" fill="none" /></g></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">Chưa tốt</span>
+          </button>
+          <button type="button" onclick="selectAioRating(this)" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="aio-face w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-400 flex items-center justify-center transition-all">
+              <svg viewBox="0 0 120 120" class="w-12 h-12"><g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round"><circle cx="42" cy="49" r="7" stroke="none" /><circle cx="78" cy="49" r="7" stroke="none" /><line x1="38" y1="78" x2="82" y2="78" /></g></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">Bình thường</span>
+          </button>
+          <button type="button" onclick="selectAioRating(this)" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="aio-face w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-lime-500 flex items-center justify-center transition-all">
+              <svg viewBox="0 0 120 120" class="w-12 h-12"><g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round"><circle cx="42" cy="48" r="7" stroke="none" /><circle cx="78" cy="48" r="7" stroke="none" /><path d="M37 72 Q60 92 83 72" fill="none" /></g></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">Tốt</span>
+          </button>
+          <button type="button" onclick="selectAioRating(this)" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="aio-face selected w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 flex items-center justify-center transition-all">
+              <svg viewBox="0 0 120 120" class="w-12 h-12"><g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round"><path d="M33 50 Q41 39 49 50" fill="none" /><path d="M71 50 Q79 39 87 50" fill="none" /><path d="M32 65 Q60 71 88 65 Q86 99 60 99 Q34 99 32 65 Z" fill="#fff" stroke-width="3" /></g></svg>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">Rất tốt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Khối 2: Chọn nhanh bộ phận (3 cột x 2 hàng) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 text-center">2. Bộ phận liên quan (tùy chọn)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <button type="button" onclick="this.classList.toggle('selected')" class="aio-dept px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">Phòng Đào Tạo (PĐT)</button>
+          <button type="button" onclick="this.classList.toggle('selected')" class="aio-dept px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">Phòng Tuyển Sinh</button>
+          <button type="button" onclick="this.classList.toggle('selected')" class="aio-dept px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">Giảng Viên & Giảng Dạy</button>
+          <button type="button" onclick="this.classList.toggle('selected')" class="aio-dept px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">Cơ Sở Vật Chất (CSVC)</button>
+          <button type="button" onclick="this.classList.toggle('selected')" class="aio-dept px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">Công Tác Sinh Viên</button>
+          <button type="button" onclick="this.classList.toggle('selected')" class="aio-dept px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 transition-all cursor-pointer">Dịch Vụ Khác</button>
+        </div>
+      </div>
+
+      <!-- Khối 3: Góp ý + Nút Gửi cùng 1 hàng -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input type="text" placeholder="3. Nhập ý kiến đóng góp thêm nếu có (không bắt buộc)..." class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:outline-none text-sm sm:text-base bg-white">
+        <button type="button" onclick="demoClick('Gửi đánh giá All-in-One')" class="px-8 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 active:scale-95 text-white font-extrabold text-base shadow-lg shadow-brand-500/25 transition-all cursor-pointer shrink-0">
+          GỬI ĐÁNH GIÁ →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast thông báo khi bấm thử -->
+  <div id="demoToast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    function switchStyle(num) {
+      document.querySelectorAll('.style-view').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+      const target = document.getElementById('style' + num);
+      target.classList.remove('hidden');
+      target.classList.add('flex');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('tab' + num).classList.add('active');
+    }
+
+    function selectAioRating(btn) {
+      document.querySelectorAll('.aio-face').forEach(f => f.classList.remove('selected'));
+      btn.querySelector('.aio-face').classList.add('selected');
+    }
+
+    let toastTimer;
+    function demoClick(label) {
+      const toast = document.getElementById('demoToast');
+      toast.textContent = 'Bạn vừa chạm thử: ' + label;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 1500);
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

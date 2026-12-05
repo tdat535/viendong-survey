@@ -113,14 +113,14 @@
       box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
     }
 
-    /* Department Selection Pills */
+    /* Department Selection Pills – To, thoáng, dễ chạm trên iPad */
     .dept-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
       border: 2px solid #e2e8f0;
       background-color: #f8fafc;
       color: #1e293b;
@@ -128,6 +128,23 @@
       transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
       user-select: none;
       text-align: left;
+    }
+    .dept-pill h4 {
+      font-size: 15px !important;
+      line-height: 1.25 !important;
+    }
+    .dept-pill p {
+      font-size: 12px !important;
+      margin-top: 2px !important;
+    }
+    .dept-pill > div > div:first-child {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 12px !important;
+    }
+    .dept-pill > div > div:first-child svg {
+      width: 21px !important;
+      height: 21px !important;
     }
     .dept-pill:hover {
       border-color: #cbd5e1;
@@ -140,21 +157,21 @@
       border-color: #ea580c;
       background-color: #fff7ed;
       color: #c2410c;
-      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.14);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.16);
     }
     .dept-pill .pill-check {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 9999px;
       border: 2px solid #cbd5e1;
       background-color: #ffffff;
       color: transparent;
       transition: all 0.15s ease;
       flex-shrink: 0;
-      margin-left: 8px;
+      margin-left: 10px;
     }
     .dept-pill.selected .pill-check {
       border-color: #ea580c;
@@ -169,11 +186,17 @@
       object-fit: contain;
     }
     @media (max-width: 640px) {
-      .header-logo { height: 44px; max-height: 46px; }
+      .header-logo { height: 42px; max-height: 44px; }
+      .dept-pill { padding: 10px 12px; }
+      .dept-pill h4 { font-size: 13px !important; }
+      .dept-pill > div > div:first-child { width: 34px !important; height: 34px !important; }
+      .dept-pill .pill-check { width: 22px; height: 22px; }
     }
     @media (max-height: 700px) {
-      .header-logo { height: 44px; max-height: 48px; }
-      .dept-pill { padding: 8px 11px; }
+      .header-logo { height: 42px; max-height: 46px; }
+      .dept-pill { padding: 9px 12px; }
+      .dept-pill h4 { font-size: 13.5px !important; }
+      .dept-pill > div > div:first-child { width: 34px !important; height: 34px !important; }
     }
   </style>
 </head>
@@ -197,39 +220,39 @@
     <div class="h-1 bg-brand-500 w-full"></div>
   </header>
 
-  <!-- Main Kiosk Body: Kết hợp Kiểu 1 (Nút tròn 3D) + Kiểu 4 (All-in-One 1 màn hình, không cuộn) -->
-  <main class="flex-1 min-h-0 flex flex-col justify-start max-w-5xl mx-auto w-full px-3 sm:px-6 pt-3 sm:pt-4 pb-3 sm:pb-5">
+  <!-- Main Kiosk Body: Tràn rộng tối đa, thu gọn khoảng trống, nút bấm to rõ cho iPad -->
+  <main class="flex-1 min-h-0 flex flex-col justify-start max-w-7xl mx-auto w-full px-3 sm:px-5 lg:px-6 pt-2.5 sm:pt-3.5 pb-3 sm:pb-4">
 
     <!-- ================= MÀN HÌNH CHÍNH ALL-IN-ONE (1 TRANG DUY NHẤT) ================= -->
-    <div id="stepForm" class="flex-1 min-h-0 flex flex-col justify-between gap-2.5 sm:gap-3.5 transition-all duration-300">
+    <div id="stepForm" class="flex-1 min-h-0 flex flex-col gap-2.5 sm:gap-3.5 transition-all duration-300">
 
-      <!-- Tiêu đề gọn gàng, cân đối -->
+      <!-- Tiêu đề gọn gàng, nổi bật -->
       <div class="text-center shrink-0">
-        <h2 class="text-lg sm:text-2xl lg:text-[28px] font-black uppercase tracking-tight text-slate-900 leading-tight" style="text-wrap: balance;">
+        <h2 class="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-slate-900 leading-tight" style="text-wrap: balance;">
           SINH VIÊN VUI LÒNG ĐÁNH GIÁ CHẤT LƯỢNG DỊCH VỤ
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        <p class="text-xs sm:text-base text-slate-500 font-medium mt-0.5">
           Ý kiến của bạn giúp Nhà trường phục vụ ngày càng tốt hơn.
         </p>
       </div>
 
-      <!-- KHỐI 1: 5 NÚT TRÒN 3D NỔI (KIỂU 1) -->
-      <div id="ratingSection" class="bg-white rounded-3xl border-2 border-slate-200/80 shadow-sm px-3 sm:px-6 py-3.5 sm:py-5 transition-all shrink-0">
+      <!-- KHỐI 1: 5 NÚT TRÒN 3D NỔI TO RÕ (tự giãn đẹp trên iPad) -->
+      <div id="ratingSection" class="flex-1 min-h-0 bg-white rounded-3xl border-2 border-slate-200/80 shadow-sm px-4 sm:px-6 py-3 sm:py-4 flex flex-col justify-center transition-all">
         <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
-          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-500">
+          <span class="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-wide text-slate-600">
             1. Chọn mức độ hài lòng <span class="text-red-500">*</span>
           </span>
-          <span id="selectedRatingStatus" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">
+          <span id="selectedRatingStatus" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">
             Chưa chọn
           </span>
         </div>
 
-        <div id="ratingGroup" class="rating-group grid grid-cols-5 gap-2 sm:gap-4 items-center justify-items-center">
+        <div id="ratingGroup" class="rating-group grid grid-cols-5 gap-2 sm:gap-4 items-center justify-items-center my-auto">
           
           <!-- 5: Rất tốt -->
-          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-2.5 cursor-pointer" data-rating="rat-tot">
-            <div class="face-3d w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 flex items-center justify-center group-hover:scale-105">
-              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20" aria-hidden="true">
+          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-3 cursor-pointer" data-rating="rat-tot">
+            <div class="face-3d w-14 h-14 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 flex items-center justify-center group-hover:scale-105">
+              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24" aria-hidden="true">
                 <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M33 50 Q41 39 49 50" fill="none" />
                   <path d="M71 50 Q79 39 87 50" fill="none" />
@@ -237,15 +260,15 @@
                 </g>
               </svg>
             </div>
-            <span class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-800 group-hover:text-emerald-600 transition-colors leading-tight text-center">
+            <span class="text-xs sm:text-base md:text-lg lg:text-xl font-extrabold text-slate-800 group-hover:text-emerald-600 transition-colors leading-tight text-center">
               Rất tốt
             </span>
           </button>
 
           <!-- 4: Tốt -->
-          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-2.5 cursor-pointer" data-rating="tot">
-            <div class="face-3d w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-lime-400 to-lime-600 flex items-center justify-center group-hover:scale-105">
-              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20" aria-hidden="true">
+          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-3 cursor-pointer" data-rating="tot">
+            <div class="face-3d w-14 h-14 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-lime-400 to-lime-600 flex items-center justify-center group-hover:scale-105">
+              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24" aria-hidden="true">
                 <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="42" cy="48" r="7" stroke="none" />
                   <circle cx="78" cy="48" r="7" stroke="none" />
@@ -253,15 +276,15 @@
                 </g>
               </svg>
             </div>
-            <span class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-800 group-hover:text-lime-600 transition-colors leading-tight text-center">
+            <span class="text-xs sm:text-base md:text-lg lg:text-xl font-extrabold text-slate-800 group-hover:text-lime-600 transition-colors leading-tight text-center">
               Tốt
             </span>
           </button>
 
           <!-- 3: Bình thường -->
-          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-2.5 cursor-pointer" data-rating="binh-thuong">
-            <div class="face-3d w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 flex items-center justify-center group-hover:scale-105">
-              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20" aria-hidden="true">
+          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-3 cursor-pointer" data-rating="binh-thuong">
+            <div class="face-3d w-14 h-14 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 flex items-center justify-center group-hover:scale-105">
+              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24" aria-hidden="true">
                 <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="42" cy="49" r="7" stroke="none" />
                   <circle cx="78" cy="49" r="7" stroke="none" />
@@ -269,15 +292,15 @@
                 </g>
               </svg>
             </div>
-            <span class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-800 group-hover:text-amber-600 transition-colors leading-tight text-center">
+            <span class="text-xs sm:text-base md:text-lg lg:text-xl font-extrabold text-slate-800 group-hover:text-amber-600 transition-colors leading-tight text-center">
               Bình thường
             </span>
           </button>
 
           <!-- 2: Chưa tốt -->
-          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-2.5 cursor-pointer" data-rating="chua-tot">
-            <div class="face-3d w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-orange-400 to-orange-600 flex items-center justify-center group-hover:scale-105">
-              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20" aria-hidden="true">
+          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-3 cursor-pointer" data-rating="chua-tot">
+            <div class="face-3d w-14 h-14 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-orange-400 to-orange-600 flex items-center justify-center group-hover:scale-105">
+              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24" aria-hidden="true">
                 <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="42" cy="50" r="7" stroke="none" />
                   <circle cx="78" cy="50" r="7" stroke="none" />
@@ -285,15 +308,15 @@
                 </g>
               </svg>
             </div>
-            <span class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-800 group-hover:text-orange-600 transition-colors leading-tight text-center">
+            <span class="text-xs sm:text-base md:text-lg lg:text-xl font-extrabold text-slate-800 group-hover:text-orange-600 transition-colors leading-tight text-center">
               Chưa tốt
             </span>
           </button>
 
           <!-- 1: Rất tệ -->
-          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-2.5 cursor-pointer" data-rating="rat-te">
-            <div class="face-3d w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-red-400 to-red-600 flex items-center justify-center group-hover:scale-105">
-              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-16 sm:h-16 lg:w-20 lg:h-20" aria-hidden="true">
+          <button type="button" class="rating-btn group flex flex-col items-center gap-2 sm:gap-3 cursor-pointer" data-rating="rat-te">
+            <div class="face-3d w-14 h-14 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full bg-gradient-to-b from-red-400 to-red-600 flex items-center justify-center group-hover:scale-105">
+              <svg viewBox="0 0 120 120" class="w-11 h-11 sm:w-20 sm:h-20 md:w-24 md:h-24" aria-hidden="true">
                 <g fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M30 38 L49 46" fill="none" stroke-width="6" />
                   <path d="M90 38 L71 46" fill="none" stroke-width="6" />
@@ -303,7 +326,7 @@
                 </g>
               </svg>
             </div>
-            <span class="text-[11px] sm:text-sm lg:text-base font-extrabold text-slate-800 group-hover:text-red-600 transition-colors leading-tight text-center">
+            <span class="text-xs sm:text-base md:text-lg lg:text-xl font-extrabold text-slate-800 group-hover:text-red-600 transition-colors leading-tight text-center">
               Rất tệ
             </span>
           </button>
@@ -311,34 +334,34 @@
         </div>
       </div>
 
-      <!-- KHỐI 2: CHỌN NHANH BỘ PHẬN / DỊCH VỤ (3x2 trên iPad, 2x3 trên điện thoại) -->
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm px-3.5 sm:px-6 py-3 sm:py-4 shrink-0">
+      <!-- KHỐI 2: CHỌN NHANH BỘ PHẬN / DỊCH VỤ (tự giãn đẹp, nút to dễ bấm trên iPad) -->
+      <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/90 shadow-sm px-4 sm:px-6 py-3 sm:py-4 flex flex-col justify-center">
         <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
-          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-500">
+          <span class="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-wide text-slate-600">
             2. Bộ phận / dịch vụ liên quan <span class="text-red-500">*</span>
           </span>
         </div>
 
-        <div id="deptsList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 w-full">
+        <div id="deptsList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 w-full my-auto">
           <!-- Rendered by JS -->
         </div>
       </div>
 
-      <!-- KHỐI 3: Ý KIẾN ĐÓNG GÓP (BẮT BUỘC) + NÚT GỬI ĐÁNH GIÁ -->
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm px-3.5 sm:px-6 py-3 sm:py-3.5 shrink-0">
-        <label for="commentInput" class="block text-xs sm:text-sm font-extrabold uppercase tracking-wide text-slate-500 mb-2">
+      <!-- KHỐI 3: Ý KIẾN ĐÓNG GÓP (BẮT BUỘC) + NÚT GỬI ĐÁNH GIÁ TO RÕ -->
+      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm px-4 sm:px-6 py-3 sm:py-4 shrink-0">
+        <label for="commentInput" class="block text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-wide text-slate-600 mb-2">
           3. Nhập ý kiến đóng góp <span class="text-red-500">*</span>
         </label>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5">
           <div class="relative flex-1">
             <input
               type="text"
               id="commentInput"
               required
               placeholder="Nhập nội dung góp ý của bạn tại đây..."
-              class="w-full px-4 py-3 sm:py-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:outline-none text-sm sm:text-base bg-slate-50 focus:bg-white transition-colors"
+              class="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:outline-none text-sm sm:text-base md:text-lg bg-slate-50 focus:bg-white transition-colors"
             >
-            <p id="commentError" class="hidden text-xs font-bold text-red-600 mt-1 ml-1">
+            <p id="commentError" class="hidden text-xs sm:text-sm font-bold text-red-600 mt-1 ml-1">
               Vui lòng nhập ý kiến đóng góp trước khi gửi!
             </p>
           </div>
@@ -346,10 +369,10 @@
           <button
             type="button"
             id="submitBtn"
-            class="flex items-center justify-center gap-2 px-7 sm:px-10 py-3 sm:py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 active:scale-[0.97] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-brand-500/25 transition-all cursor-pointer shrink-0"
+            class="flex items-center justify-center gap-2.5 px-8 sm:px-12 py-3.5 sm:py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 active:scale-[0.97] text-white font-extrabold text-sm sm:text-base md:text-lg shadow-lg shadow-brand-500/25 transition-all cursor-pointer shrink-0"
           >
             <span>GỬI ĐÁNH GIÁ</span>
-            <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <i data-lucide="send" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
